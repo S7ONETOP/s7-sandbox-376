@@ -7,7 +7,7 @@ on:
         description: 'Pilih Versi OS / Game Environment'
         required: true
         type: choice
-        default: 'windows-2022'
+        default: 'windows-2025'
         options:
           - windows-latest
           - windows-winrust
@@ -45,9 +45,9 @@ on:
           - minecraft-1.12.2
           - minecraft-1.8.9
       customUsername:
-        description: 'Username Akses (Opsional - Default: S7ONETOP)'
+        description: 'Username Akses (Opsional - Default: S7ONETOPM)'
         required: false
-        default: 'S7ONETOP'
+        default: 'S7ONETOPM'
       customPassword:
         description: 'Password Kustom (Opsional - Kosongkan untuk Acak Otomatis)'
         required: false
@@ -55,19 +55,19 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'windows-2022') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'windows-2022') == 'windows-winrust' && 'windows-latest') || (((github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'windows-2022', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'windows-2022') }}
-    timeout-minutes: 360
+    runs-on: ${{ ((github.event.inputs.osChoice || 'windows-2025') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'windows-2025') == 'windows-winrust' && 'windows-latest') || (((github.event.inputs.osChoice || 'windows-2025') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'windows-2025') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'windows-2025') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'windows-2025', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2025', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'windows-2025') }}
+    timeout-minutes: 60
 
     steps:
       - name: Menghubungkan ke ThyoCloud Service (Windows)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'windows') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2025', 'windows') }}
         shell: pwsh
         env:
-          USER: ${{ github.event.inputs.customUsername || 'S7ONETOP' }}
+          USER: ${{ github.event.inputs.customUsername || 'S7ONETOPM' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
-          TIMEOUT_MIN: '360'
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2025' }}
+          TIMEOUT_MIN: '60'
         run: |
           if (-not [string]::IsNullOrWhiteSpace($env:PASS)) { Write-Host "::add-mask::$env:PASS" }
           Write-Host "Environment Terpilih: $env:OS_TYPE (Batas Timer: $env:TIMEOUT_MIN Menit)"
@@ -100,14 +100,14 @@ jobs:
           }
 
       - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11 / Games)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'ubuntu') || (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'windows-2022', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2025', 'ubuntu') || (github.event.inputs.osChoice || 'windows-2025') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'windows-2025', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2025', 'game-') }}
         shell: bash
         env:
-          USER: ${{ github.event.inputs.customUsername || 'S7ONETOP' }}
+          USER: ${{ github.event.inputs.customUsername || 'S7ONETOPM' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
-          TIMEOUT_MIN: '360'
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2025' }}
+          TIMEOUT_MIN: '60'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
           echo "Environment Terpilih: $OS_TYPE (Batas Timer: $TIMEOUT_MIN Menit)"
@@ -131,14 +131,14 @@ jobs:
           fi
 
       - name: Menghubungkan ke ThyoCloud Service (macOS VNC)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'macos') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2025', 'macos') }}
         shell: bash
         env:
-          USER: ${{ github.event.inputs.customUsername || 'S7ONETOP' }}
+          USER: ${{ github.event.inputs.customUsername || 'S7ONETOPM' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
-          TIMEOUT_MIN: '360'
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2025' }}
+          TIMEOUT_MIN: '60'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
           echo "Environment Terpilih: $OS_TYPE (Batas Timer: $TIMEOUT_MIN Menit)"
